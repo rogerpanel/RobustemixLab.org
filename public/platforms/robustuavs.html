@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RobustUAVs.ai · Robustemix Lab</title>
 <meta name="description" content="A security benchmark for uncrewed aircraft that connects network intrusion detection to certified mission safety, two questions usually studied apart.">
+<meta name="theme-color" content="#12284c">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
@@ -13,6 +14,8 @@
 <header>
   <div class="wrap bar">
     <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="../index.html#platforms">Platforms</a>
       <a href="../index.html#reviewers">For reviewers</a>
@@ -55,5 +58,6 @@
     <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
+<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
 </body>
 </html>

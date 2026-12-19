@@ -39,6 +39,7 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
+<meta name="theme-color" content="#12284c">
 <link rel="icon" type="image/png" href="{up}assets/favicon.png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{up}assets/site.css">
@@ -47,6 +48,8 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
 <header>
   <div class="wrap bar">
     <a href="{up}index.html" aria-label="Robustemix Lab home"><img class="lab" src="{up}assets/logo.png" alt="Robustemix Lab"></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="{up}index.html#platforms">Platforms</a>
       <a href="{up}index.html#reviewers">For reviewers</a>
@@ -65,6 +68,7 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
     <div><a href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a> · {ext(c.GITHUB, "GitHub ↗")}</div>
   </div>
 </footer>
+<script>document.querySelectorAll("nav a").forEach(function(a){{a.addEventListener("click",function(){{document.getElementById("menu").checked=false}})}})</script>
 </body>
 </html>
 """
@@ -83,8 +87,9 @@ def home() -> str:
     principles = "".join(f'<div class="card"><h3><span class="dot"></span>{e(t)}</h3><p>{e(d)}</p></div>'
                          for t, d in c.PRINCIPLES)
     rows = "".join(
-        f'<tr><td>{ext(p["url"], e(p["name"]) + ".ai")}</td><td>{e(p["field"])}</td>'
-        f'<td>{ext(c.GITHUB + "/" + p["repo"], e(p["repo"]))}</td><td>{e(p["licence"])}</td></tr>'
+        f'<tr><td>{ext(p["url"], e(p["name"]) + ".ai")}</td><td data-label="Field">{e(p["field"])}</td>'
+        f'<td data-label="Repository">{ext(c.GITHUB + "/" + p["repo"], e(p["repo"]))}</td>'
+        f'<td data-label="Licence">{e(p["licence"])}</td></tr>'
         for p in c.PLATFORMS)
     body = f"""  <div class="hero hero-home">
     <div class="wrap">
