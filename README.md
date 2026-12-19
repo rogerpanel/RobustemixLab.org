@@ -1,6 +1,6 @@
 # RobustemixLab.org
 
-The Robustemix Lab website: a static site served by Cloudflare Pages.
+The Robustemix Lab website: A three platform organization site. 
 
 ## Editing
 
