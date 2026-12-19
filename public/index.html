@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robustemix Lab: AI systems that stay safe under attack</title>
 <meta name="description" content="Robustemix Lab builds open research platforms for the security and safety of intelligent systems: RobustIDPS.ai, RobustUAVs.ai and RobustAgents.ai.">
+<meta name="theme-color" content="#12284c">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -13,6 +14,8 @@
 <header>
   <div class="wrap bar">
     <a href="index.html" aria-label="Robustemix Lab home"><img class="lab" src="assets/logo.png" alt="Robustemix Lab"></a>
+    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="index.html#platforms">Platforms</a>
       <a href="index.html#reviewers">For reviewers</a>
@@ -70,7 +73,7 @@
       <h2>Open source</h2>
       <p class="sub">Each platform has a public repository under a permissive licence.</p>
       <table class="repos"><thead><tr><th>Platform</th><th>Field</th><th>Repository</th><th>Licence</th></tr></thead>
-        <tbody><tr><td><a href="https://robustidps.ai" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td>Networks</td><td><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">robustidps.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td>Uncrewed aircraft</td><td><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">robustuavs.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustagents.ai" target="_blank" rel="noopener">RobustAgents.ai</a></td><td>AI agents</td><td><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">robustagents.ai</a></td><td>Apache-2.0</td></tr></tbody></table>
+        <tbody><tr><td><a href="https://robustidps.ai" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td data-label="Field">Networks</td><td data-label="Repository"><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">robustidps.ai</a></td><td data-label="Licence">MIT</td></tr><tr><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td data-label="Field">Uncrewed aircraft</td><td data-label="Repository"><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">robustuavs.ai</a></td><td data-label="Licence">MIT</td></tr><tr><td><a href="https://robustagents.ai" target="_blank" rel="noopener">RobustAgents.ai</a></td><td data-label="Field">AI agents</td><td data-label="Repository"><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">robustagents.ai</a></td><td data-label="Licence">Apache-2.0</td></tr></tbody></table>
     </div>
   </section>
 
@@ -88,5 +91,6 @@
     <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
+<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
 </body>
 </html>
