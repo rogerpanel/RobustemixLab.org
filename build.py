@@ -1,0 +1,184 @@
+"""Build the static site into ``public/``.
+
+    python build.py            # write the pages
+    python build.py --check    # fail if the committed pages are stale
+
+No dependencies. Cloudflare Pages serves ``public/`` as it is, with no build step.
+"""
+from __future__ import annotations
+
+import html
+import sys
+from pathlib import Path
+
+import content as c
+
+OUT = Path(__file__).resolve().parent / "public"
+
+
+def e(text: str) -> str:
+    return html.escape(text, quote=True)
+
+
+def dom(p: dict) -> str:
+    return f'{e(p["name"])}<b>.ai</b>'
+
+
+def page(title: str, description: str, body: str, depth: int = 0) -> str:
+    up = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{up}assets/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="{up}index.html" aria-label="Robustemix Lab home"><img class="lab" src="{up}assets/logo.png" alt="Robustemix Lab"></a>
+    <nav>
+      <a href="{up}index.html#platforms">Platforms</a>
+      <a href="{up}index.html#principles">How we work</a>
+      <a href="{up}index.html#open-source">Open source</a>
+      <a class="nav-gh" href="{up}index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+{body}
+</main>
+<footer>
+  <div class="wrap row">
+    <div>Robustemix Lab · Build · Secure · Innovate</div>
+    <div><a href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a> · <a href="{e(c.GITHUB)}">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def home() -> str:
+    cards = "".join(
+        f'<a class="plat" href="platforms/{p["slug"]}.html"><span class="dom">{dom(p)}</span>'
+        f'<span class="field">{e(p["field"])}</span><p>{e(p["summary"])}</p>'
+        f'<span class="more">About {e(p["name"])} →</span></a>' for p in c.PLATFORMS)
+    principles = "".join(f'<div class="card"><h3><span class="dot"></span>{e(t)}</h3><p>{e(d)}</p></div>'
+                         for t, d in c.PRINCIPLES)
+    rows = "".join(
+        f'<tr><td><a href="{e(p["url"])}">{e(p["name"])}.ai</a></td><td>{e(p["field"])}</td>'
+        f'<td><a href="{e(c.GITHUB)}/{e(p["repo"])}">{e(p["repo"])}</a></td><td>{e(p["licence"])}</td></tr>'
+        for p in c.PLATFORMS)
+    body = f"""  <div class="hero hero-home">
+    <div class="wrap">
+      <div class="motto">Build · Secure · Innovate</div>
+      <h1>AI systems that stay safe under attack.</h1>
+      <p class="lead">Robustemix Lab is a research lab for the security and safety of intelligent systems.
+        We build open platforms for networks, uncrewed aircraft and AI agents, and we publish the code
+        behind every result.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#platforms">Our platforms</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="platforms" class="alt">
+    <div class="wrap">
+      <h2>Three platforms, one question</h2>
+      <p class="sub">What can still be guaranteed when someone is actively trying to make the system fail?
+        Each platform answers it in a different setting.</p>
+      <div class="grid cols-3">{cards}</div>
+    </div>
+  </section>
+
+  <section id="principles" class="center">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <p class="sub">Security research is only as useful as it is checkable. These rules hold across all three
+        platforms.</p>
+      <div class="grid cols-2">{principles}</div>
+    </div>
+  </section>
+
+  <section id="open-source" class="alt">
+    <div class="wrap narrow">
+      <h2>Open source</h2>
+      <p class="sub">Each platform has a public repository under a permissive licence.</p>
+      <table class="repos"><thead><tr><th>Platform</th><th>Field</th><th>Repository</th><th>Licence</th></tr></thead>
+        <tbody>{rows}</tbody></table>
+    </div>
+  </section>
+
+  <section id="contact" class="center">
+    <div class="wrap narrow">
+      <h2>Contact</h2>
+      <p class="sub">For research collaboration, pilots, or questions about any of the platforms.</p>
+      <p style="text-align:center"><a class="btn btn-primary" href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a></p>
+    </div>
+  </section>"""
+    return page("Robustemix Lab: AI systems that stay safe under attack",
+                "Robustemix Lab builds open research platforms for the security and safety of intelligent systems: "
+                "RobustIDPS.ai, RobustUAVs.ai and RobustAgents.ai.", body)
+
+
+def platform(p: dict) -> str:
+    i = c.PLATFORMS.index(p)
+    nxt = c.PLATFORMS[(i + 1) % len(c.PLATFORMS)]
+    feats = "".join(f"<li>{e(x)}</li>" for x in p["features"])
+    body = f"""  <div class="hero hero-mod">
+    <div class="wrap">
+      <div class="eyebrow">{e(p["field"])}</div>
+      <h1>{dom(p)}</h1>
+      <p class="lead">{e(p["headline"])}</p>
+      <div class="links">
+        <a class="btn btn-primary" href="{e(p["url"])}">Open {e(p["name"])}.ai</a>
+        <a class="btn btn-ghost" href="{e(c.GITHUB)}/{e(p["repo"])}">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+  <section><div class="wrap narrow">
+    <h2>What it is</h2><p>{e(p["what"])}</p>
+    <h2>What it offers</h2><ul class="feat">{feats}</ul>
+    <h2>Built with</h2><p>{e(p["stack"])} Licence: {e(p["licence"])}.</p>
+    <div class="note">This page describes what the public repository contains. Results are reported in the
+      repository and in published papers, with the code that produces them.</div>
+    <p class="pager"><a href="../index.html#platforms">← All platforms</a>
+      <a href="{nxt["slug"]}.html">{e(nxt["name"])}.ai →</a></p>
+  </div></section>"""
+    return page(f'{p["name"]}.ai · Robustemix Lab', p["summary"], body, 1)
+
+
+def not_found() -> str:
+    body = """  <div class="hero hero-home"><div class="wrap"><h1>Page not found.</h1>
+    <p class="lead">That address does not exist on this site.</p>
+    <div class="cta"><a class="btn btn-primary" href="/">Go to the home page</a></div></div></div>"""
+    return page("Page not found · Robustemix Lab", "Page not found.", body).replace('href="assets/', 'href="/assets/') \
+        .replace('src="assets/', 'src="/assets/').replace('href="index.html', 'href="/index.html')
+
+
+def build() -> dict[str, str]:
+    out = {"index.html": home(), "404.html": not_found()}
+    for p in c.PLATFORMS:
+        out[f'platforms/{p["slug"]}.html'] = platform(p)
+    return out
+
+
+if __name__ == "__main__":
+    stale = []
+    for name, text in build().items():
+        target = OUT / name
+        if "--check" in sys.argv:
+            if not target.exists() or target.read_text(encoding="utf-8") != text:
+                stale.append(name)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        print("wrote", target.relative_to(OUT.parent))
+    if stale:
+        sys.exit(f"stale pages, run python build.py: {', '.join(stale)}")
