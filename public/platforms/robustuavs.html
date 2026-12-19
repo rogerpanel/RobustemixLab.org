@@ -15,6 +15,7 @@
     <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
     <nav>
       <a href="../index.html#platforms">Platforms</a>
+      <a href="../index.html#reviewers">For reviewers</a>
       <a href="../index.html#principles">How we work</a>
       <a href="../index.html#open-source">Open source</a>
       <a class="nav-gh" href="../index.html#contact">Contact</a>
@@ -28,14 +29,19 @@
       <h1>RobustUAVs<b>.ai</b></h1>
       <p class="lead">From what reaches the aircraft to what the mission can still guarantee.</p>
       <div class="links">
-        <a class="btn btn-primary" href="https://robustuavs.ai">Open RobustUAVs.ai</a>
-        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustuavs.ai">Source on GitHub</a>
+        <a class="btn btn-primary" href="https://robustuavs.ai" target="_blank" rel="noopener">Open RobustUAVs.ai ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">Source on GitHub ↗</a>
       </div>
     </div>
   </div>
   <section><div class="wrap narrow">
+    <h2>The research question</h2><p class="question">If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</p>
     <h2>What it is</h2><p>Network intrusion detection limits what reaches an aircraft. Certified robustness limits how a navigation model responds to a disturbance. RobustUAVs.ai is the corpus, the data schema and the certificate engine that connect the two, so that a statement about the network can become a statement about the flight.</p>
-    <h2>What it offers</h2><ul class="feat"><li>A two-layer schema that pairs network events with their effect on the vehicle.</li><li>Adapters that bring several public UAV security datasets into one representation.</li><li>A certificate engine that composes a detector&#x27;s guarantee with a navigation model&#x27;s guarantee.</li><li>A quick reproduction path that runs on a laptop with no data download and no GPU.</li><li>Every figure and table produced by code, so a rerun shows any drift.</li><li>A live platform for exploring the artifact.</li></ul>
+    <h2>Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>A schema whose unit is the cross-layer pairing</h3><p>Each record ties a network event to its effect on the vehicle, so the two layers can be reasoned about together.</p></div><div class="card"><h3><span class="dot"></span>One representation for several public datasets</h3><p>One adapter per source brings public UAV security datasets into the schema, and a validator checks every record against it.</p></div><div class="card"><h3><span class="dot"></span>A composed certificate</h3><p>A bound on what the detector misses is carried through to a bound on the disturbance the navigation model sees, and from there to a certified statement about the mission.</p></div><div class="card"><h3><span class="dot"></span>Machine-generated evidence</h3><p>Figures and tables are regenerated from result files by script; a rerun that changes anything is visible as a difference in version control.</p></div></div>
+    <h2>What the platform offers</h2><ul class="feat"><li>A two-layer schema that pairs network events with their effect on the vehicle.</li><li>Adapters that bring several public UAV security datasets into one representation.</li><li>A certificate engine that composes a detector&#x27;s guarantee with a navigation model&#x27;s guarantee.</li><li>A quick reproduction path that runs on a laptop with no data download and no GPU.</li><li>Every figure and table produced by code, so a rerun shows any drift.</li><li>A live platform for exploring the artifact.</li></ul>
+    <h2>How to check it yourself</h2><ol class="feat"><li>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</li><li>Regenerate every figure and table from the committed result files and confirm nothing changes.</li><li>Re-run the composition from detector threshold to certified bound.</li><li>For the full corpus, fetch the public dataset release and run the end-to-end script.</li></ol>
+    <p>Exact commands are in the <a href="https://github.com/rogerpanel/robustuavs.ai#readme" target="_blank" rel="noopener">repository README ↗</a>.</p>
+    <h2>Who it is for</h2><p>Researchers in UAV and cyber-physical security, certification-minded autonomy teams, and artifact evaluators: the short path runs on a laptop in minutes with no data download.</p>
     <h2>Built with</h2><p>Python, with C++ for replaying a third-party detector. Licence: MIT.</p>
     <div class="note">This page describes what the public repository contains. Results are reported in the
       repository and in published papers, with the code that produces them.</div>
@@ -46,7 +52,7 @@
 <footer>
   <div class="wrap row">
     <div>Robustemix Lab · Build · Secure · Innovate</div>
-    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel">GitHub</a></div>
+    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
 </body>

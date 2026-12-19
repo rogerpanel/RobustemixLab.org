@@ -20,6 +20,12 @@ def e(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def ext(url: str, label: str, cls: str = "") -> str:
+    """A link that leaves this page: opens in a new tab so the lab site stays open."""
+    c_ = f' class="{cls}"' if cls else ""
+    return f'<a{c_} href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
+
+
 def dom(p: dict) -> str:
     return f'{e(p["name"])}<b>.ai</b>'
 
@@ -43,6 +49,7 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
     <a href="{up}index.html" aria-label="Robustemix Lab home"><img class="lab" src="{up}assets/logo.png" alt="Robustemix Lab"></a>
     <nav>
       <a href="{up}index.html#platforms">Platforms</a>
+      <a href="{up}index.html#reviewers">For reviewers</a>
       <a href="{up}index.html#principles">How we work</a>
       <a href="{up}index.html#open-source">Open source</a>
       <a class="nav-gh" href="{up}index.html#contact">Contact</a>
@@ -55,7 +62,7 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
 <footer>
   <div class="wrap row">
     <div>Robustemix Lab · Build · Secure · Innovate</div>
-    <div><a href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a> · <a href="{e(c.GITHUB)}">GitHub</a></div>
+    <div><a href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a> · {ext(c.GITHUB, "GitHub ↗")}</div>
   </div>
 </footer>
 </body>
@@ -65,14 +72,19 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
 
 def home() -> str:
     cards = "".join(
-        f'<a class="plat" href="platforms/{p["slug"]}.html"><span class="dom">{dom(p)}</span>'
+        f'<div class="plat">{ext("platforms/" + p["slug"] + ".html", dom(p), "dom")}'
         f'<span class="field">{e(p["field"])}</span><p>{e(p["summary"])}</p>'
-        f'<span class="more">About {e(p["name"])} →</span></a>' for p in c.PLATFORMS)
+        f'<span class="go">{ext("platforms/" + p["slug"] + ".html", "Scientific overview →", "more")}'
+        f'{ext(p["url"], "Open the platform ↗", "more")}</span></div>' for p in c.PLATFORMS)
+    guide = "".join(
+        f'<tr><td>{ext("platforms/" + p["slug"] + ".html", e(p["name"]) + ".ai")}</td><td>{e(p["question"])}</td>'
+        f'<td>{e(p["check"][0])}</td><td>{ext(p["url"], "Platform ↗")}<br>'
+        f'{ext(c.GITHUB + "/" + p["repo"], "Code ↗")}</td></tr>' for p in c.PLATFORMS)
     principles = "".join(f'<div class="card"><h3><span class="dot"></span>{e(t)}</h3><p>{e(d)}</p></div>'
                          for t, d in c.PRINCIPLES)
     rows = "".join(
-        f'<tr><td><a href="{e(p["url"])}">{e(p["name"])}.ai</a></td><td>{e(p["field"])}</td>'
-        f'<td><a href="{e(c.GITHUB)}/{e(p["repo"])}">{e(p["repo"])}</a></td><td>{e(p["licence"])}</td></tr>'
+        f'<tr><td>{ext(p["url"], e(p["name"]) + ".ai")}</td><td>{e(p["field"])}</td>'
+        f'<td>{ext(c.GITHUB + "/" + p["repo"], e(p["repo"]))}</td><td>{e(p["licence"])}</td></tr>'
         for p in c.PLATFORMS)
     body = f"""  <div class="hero hero-home">
     <div class="wrap">
@@ -97,7 +109,17 @@ def home() -> str:
     </div>
   </section>
 
-  <section id="principles" class="center">
+  <section id="reviewers" class="center">
+    <div class="wrap">
+      <h2>For reviewers and funders</h2>
+      <p class="sub">Each platform is built to be checked. The table gives the research question, the quickest
+        thing to verify yourself, and where to go. Every link opens in a new tab.</p>
+      <table class="repos guide"><thead><tr><th>Platform</th><th>Research question</th><th>Quickest check</th>
+        <th>Go to</th></tr></thead><tbody>{guide}</tbody></table>
+    </div>
+  </section>
+
+  <section id="principles" class="center alt">
     <div class="wrap">
       <h2>How we work</h2>
       <p class="sub">Security research is only as useful as it is checkable. These rules hold across all three
@@ -106,7 +128,7 @@ def home() -> str:
     </div>
   </section>
 
-  <section id="open-source" class="alt">
+  <section id="open-source">
     <div class="wrap narrow">
       <h2>Open source</h2>
       <p class="sub">Each platform has a public repository under a permissive licence.</p>
@@ -131,20 +153,28 @@ def platform(p: dict) -> str:
     i = c.PLATFORMS.index(p)
     nxt = c.PLATFORMS[(i + 1) % len(c.PLATFORMS)]
     feats = "".join(f"<li>{e(x)}</li>" for x in p["features"])
+    approach = "".join(f'<div class="card"><h3><span class="dot"></span>{e(t)}</h3><p>{e(d)}</p></div>'
+                       for t, d in p["approach"])
+    check = "".join(f"<li>{e(x)}</li>" for x in p["check"])
     body = f"""  <div class="hero hero-mod">
     <div class="wrap">
       <div class="eyebrow">{e(p["field"])}</div>
       <h1>{dom(p)}</h1>
       <p class="lead">{e(p["headline"])}</p>
       <div class="links">
-        <a class="btn btn-primary" href="{e(p["url"])}">Open {e(p["name"])}.ai</a>
-        <a class="btn btn-ghost" href="{e(c.GITHUB)}/{e(p["repo"])}">Source on GitHub</a>
+        {ext(p["url"], "Open " + e(p["name"]) + ".ai ↗", "btn btn-primary")}
+        {ext(c.GITHUB + "/" + p["repo"], "Source on GitHub ↗", "btn btn-ghost")}
       </div>
     </div>
   </div>
   <section><div class="wrap narrow">
+    <h2>The research question</h2><p class="question">{e(p["question"])}</p>
     <h2>What it is</h2><p>{e(p["what"])}</p>
-    <h2>What it offers</h2><ul class="feat">{feats}</ul>
+    <h2>Scientific approach</h2><div class="grid cols-2">{approach}</div>
+    <h2>What the platform offers</h2><ul class="feat">{feats}</ul>
+    <h2>How to check it yourself</h2><ol class="feat">{check}</ol>
+    <p>Exact commands are in the {ext(c.GITHUB + "/" + p["repo"] + "#readme", "repository README ↗")}.</p>
+    <h2>Who it is for</h2><p>{e(p["audience"])}</p>
     <h2>Built with</h2><p>{e(p["stack"])} Licence: {e(p["licence"])}.</p>
     <div class="note">This page describes what the public repository contains. Results are reported in the
       repository and in published papers, with the code that produces them.</div>

@@ -15,6 +15,7 @@
     <a href="index.html" aria-label="Robustemix Lab home"><img class="lab" src="assets/logo.png" alt="Robustemix Lab"></a>
     <nav>
       <a href="index.html#platforms">Platforms</a>
+      <a href="index.html#reviewers">For reviewers</a>
       <a href="index.html#principles">How we work</a>
       <a href="index.html#open-source">Open source</a>
       <a class="nav-gh" href="index.html#contact">Contact</a>
@@ -41,11 +42,21 @@
       <h2>Three platforms, one question</h2>
       <p class="sub">What can still be guaranteed when someone is actively trying to make the system fail?
         Each platform answers it in a different setting.</p>
-      <div class="grid cols-3"><a class="plat" href="platforms/robustidps.html"><span class="dom">RobustIDPS<b>.ai</b></span><span class="field">Networks</span><p>A research platform for network intrusion detection built to stay reliable under adversarial pressure, with the uncertainty of each decision made visible.</p><span class="more">About RobustIDPS →</span></a><a class="plat" href="platforms/robustuavs.html"><span class="dom">RobustUAVs<b>.ai</b></span><span class="field">Uncrewed aircraft</span><p>A security benchmark for uncrewed aircraft that connects network intrusion detection to certified mission safety, two questions usually studied apart.</p><span class="more">About RobustUAVs →</span></a><a class="plat" href="platforms/robustagents.html"><span class="dom">RobustAgents<b>.ai</b></span><span class="field">AI agents</span><p>An open core that sits between an AI agent and its tools and lets an action through only when what follows is still safe.</p><span class="more">About RobustAgents →</span></a></div>
+      <div class="grid cols-3"><div class="plat"><a class="dom" href="platforms/robustidps.html" target="_blank" rel="noopener">RobustIDPS<b>.ai</b></a><span class="field">Networks</span><p>A research platform for network intrusion detection built to stay reliable under adversarial pressure, with the uncertainty of each decision made visible.</p><span class="go"><a class="more" href="platforms/robustidps.html" target="_blank" rel="noopener">Scientific overview →</a><a class="more" href="https://robustidps.ai" target="_blank" rel="noopener">Open the platform ↗</a></span></div><div class="plat"><a class="dom" href="platforms/robustuavs.html" target="_blank" rel="noopener">RobustUAVs<b>.ai</b></a><span class="field">Uncrewed aircraft</span><p>A security benchmark for uncrewed aircraft that connects network intrusion detection to certified mission safety, two questions usually studied apart.</p><span class="go"><a class="more" href="platforms/robustuavs.html" target="_blank" rel="noopener">Scientific overview →</a><a class="more" href="https://robustuavs.ai" target="_blank" rel="noopener">Open the platform ↗</a></span></div><div class="plat"><a class="dom" href="platforms/robustagents.html" target="_blank" rel="noopener">RobustAgents<b>.ai</b></a><span class="field">AI agents</span><p>An open core that sits between an AI agent and its tools and lets an action through only when what follows is still safe.</p><span class="go"><a class="more" href="platforms/robustagents.html" target="_blank" rel="noopener">Scientific overview →</a><a class="more" href="https://robustagents.ai" target="_blank" rel="noopener">Open the platform ↗</a></span></div></div>
     </div>
   </section>
 
-  <section id="principles" class="center">
+  <section id="reviewers" class="center">
+    <div class="wrap">
+      <h2>For reviewers and funders</h2>
+      <p class="sub">Each platform is built to be checked. The table gives the research question, the quickest
+        thing to verify yourself, and where to go. Every link opens in a new tab.</p>
+      <table class="repos guide"><thead><tr><th>Platform</th><th>Research question</th><th>Quickest check</th>
+        <th>Go to</th></tr></thead><tbody><tr><td><a href="platforms/robustidps.html" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td>Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</td><td>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</td><td><a href="https://robustidps.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustuavs.html" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td>If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</td><td>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</td><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustagents.html" target="_blank" rel="noopener">RobustAgents.ai</a></td><td>When a language-model agent can be manipulated through what it reads, what can be guaranteed about what it does, without trusting the model?</td><td>Install the package and run the test suite.</td><td><a href="https://robustagents.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">Code ↗</a></td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section id="principles" class="center alt">
     <div class="wrap">
       <h2>How we work</h2>
       <p class="sub">Security research is only as useful as it is checkable. These rules hold across all three
@@ -54,12 +65,12 @@
     </div>
   </section>
 
-  <section id="open-source" class="alt">
+  <section id="open-source">
     <div class="wrap narrow">
       <h2>Open source</h2>
       <p class="sub">Each platform has a public repository under a permissive licence.</p>
       <table class="repos"><thead><tr><th>Platform</th><th>Field</th><th>Repository</th><th>Licence</th></tr></thead>
-        <tbody><tr><td><a href="https://robustidps.ai">RobustIDPS.ai</a></td><td>Networks</td><td><a href="https://github.com/rogerpanel/robustidps.ai">robustidps.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustuavs.ai">RobustUAVs.ai</a></td><td>Uncrewed aircraft</td><td><a href="https://github.com/rogerpanel/robustuavs.ai">robustuavs.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustagents.ai">RobustAgents.ai</a></td><td>AI agents</td><td><a href="https://github.com/rogerpanel/robustagents.ai">robustagents.ai</a></td><td>Apache-2.0</td></tr></tbody></table>
+        <tbody><tr><td><a href="https://robustidps.ai" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td>Networks</td><td><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">robustidps.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td>Uncrewed aircraft</td><td><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">robustuavs.ai</a></td><td>MIT</td></tr><tr><td><a href="https://robustagents.ai" target="_blank" rel="noopener">RobustAgents.ai</a></td><td>AI agents</td><td><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">robustagents.ai</a></td><td>Apache-2.0</td></tr></tbody></table>
     </div>
   </section>
 
@@ -74,7 +85,7 @@
 <footer>
   <div class="wrap row">
     <div>Robustemix Lab · Build · Secure · Innovate</div>
-    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel">GitHub</a></div>
+    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
 </body>

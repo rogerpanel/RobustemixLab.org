@@ -15,6 +15,7 @@
     <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
     <nav>
       <a href="../index.html#platforms">Platforms</a>
+      <a href="../index.html#reviewers">For reviewers</a>
       <a href="../index.html#principles">How we work</a>
       <a href="../index.html#open-source">Open source</a>
       <a class="nav-gh" href="../index.html#contact">Contact</a>
@@ -28,14 +29,19 @@
       <h1>RobustIDPS<b>.ai</b></h1>
       <p class="lead">Intrusion detection and prevention that holds up when the traffic is adversarial.</p>
       <div class="links">
-        <a class="btn btn-primary" href="https://robustidps.ai">Open RobustIDPS.ai</a>
-        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustidps.ai">Source on GitHub</a>
+        <a class="btn btn-primary" href="https://robustidps.ai" target="_blank" rel="noopener">Open RobustIDPS.ai ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">Source on GitHub ↗</a>
       </div>
     </div>
   </div>
   <section><div class="wrap narrow">
+    <h2>The research question</h2><p class="question">Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</p>
     <h2>What it is</h2><p>RobustIDPS.ai is a research-grade web application for adversarially robust network intrusion detection and prevention. It brings several detection methods together in one system and lets an analyst see how sure the system is about each decision, not only what it decided.</p>
-    <h2>What it offers</h2><ul class="feat"><li>A dashboard for monitoring and threat overview in the style of a security operations centre.</li><li>Upload and analyse network captures and flow records, with an uncertainty estimate for each result.</li><li>Live traffic streaming, classified flow by flow.</li><li>An ablation studio: switch any detection method off and measure what the system loses.</li><li>Benchmarks across several public intrusion datasets and adversarial attack types.</li><li>Several trained models side by side, from an ensemble to graph and sequence models.</li></ul>
+    <h2>Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>Several detection principles in one system</h3><p>Continuous-time models of traffic dynamics, temporal graph models of who talks to whom, federated training across sites, and privacy-preserving alignment between environments run side by side behind one interface.</p></div><div class="card"><h3><span class="dot"></span>Uncertainty with every decision</h3><p>Each classification carries an uncertainty estimate obtained by repeated stochastic inference, so a confident answer and a guess are distinguishable.</p></div><div class="card"><h3><span class="dot"></span>Ablation as a first-class tool</h3><p>Any method can be switched off and the loss measured, so a claimed contribution can be tested rather than taken on trust.</p></div><div class="card"><h3><span class="dot"></span>Evaluation across settings</h3><p>The platform reads public benchmark formats from IoT, enterprise, cloud, container and industrial-edge networks, and raw packet captures, mapped to one feature and label space.</p></div></div>
+    <h2>What the platform offers</h2><ul class="feat"><li>A dashboard for monitoring and threat overview in the style of a security operations centre.</li><li>Upload and analyse network captures and flow records, with an uncertainty estimate for each result.</li><li>Live traffic streaming, classified flow by flow.</li><li>An ablation studio: switch any detection method off and measure what the system loses.</li><li>Benchmarks across several public intrusion datasets and adversarial attack types.</li><li>Several trained models side by side, from an ensemble to graph and sequence models.</li></ul>
+    <h2>How to check it yourself</h2><ol class="feat"><li>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</li><li>Use the ablation studio to switch a method off and observe the change.</li><li>Read the benchmark pages for results across datasets and adversarial attack types.</li><li>Clone the repository and run it locally; the README gives a Docker and a non-Docker path.</li></ol>
+    <p>Exact commands are in the <a href="https://github.com/rogerpanel/robustidps.ai#readme" target="_blank" rel="noopener">repository README ↗</a>.</p>
+    <h2>Who it is for</h2><p>Network security researchers, security operations teams evaluating learned detectors, and reviewers who want to probe a detector instead of reading about it.</p>
     <h2>Built with</h2><p>React and TypeScript front end, FastAPI and PyTorch back end. Licence: MIT.</p>
     <div class="note">This page describes what the public repository contains. Results are reported in the
       repository and in published papers, with the code that produces them.</div>
@@ -46,7 +52,7 @@
 <footer>
   <div class="wrap row">
     <div>Robustemix Lab · Build · Secure · Innovate</div>
-    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel">GitHub</a></div>
+    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
 </body>
