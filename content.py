@@ -40,6 +40,31 @@ PLATFORMS = [
             "Benchmarks across several public intrusion datasets and adversarial attack types.",
             "Several trained models side by side, from an ensemble to graph and sequence models.",
         ],
+        "question": "Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade "
+                    "it, and can it tell the analyst when its own answer should not be trusted?",
+        "approach": [
+            ("Several detection principles in one system",
+             "Continuous-time models of traffic dynamics, temporal graph models of who talks to whom, federated "
+             "training across sites, and privacy-preserving alignment between environments run side by side "
+             "behind one interface."),
+            ("Uncertainty with every decision",
+             "Each classification carries an uncertainty estimate obtained by repeated stochastic inference, so "
+             "a confident answer and a guess are distinguishable."),
+            ("Ablation as a first-class tool",
+             "Any method can be switched off and the loss measured, so a claimed contribution can be tested "
+             "rather than taken on trust."),
+            ("Evaluation across settings",
+             "The platform reads public benchmark formats from IoT, enterprise, cloud, container and "
+             "industrial-edge networks, and raw packet captures, mapped to one feature and label space."),
+        ],
+        "check": [
+            "Open the live platform and analyse one of the supported public dataset samples or a packet capture.",
+            "Use the ablation studio to switch a method off and observe the change.",
+            "Read the benchmark pages for results across datasets and adversarial attack types.",
+            "Clone the repository and run it locally; the README gives a Docker and a non-Docker path.",
+        ],
+        "audience": "Network security researchers, security operations teams evaluating learned detectors, and "
+                    "reviewers who want to probe a detector instead of reading about it.",
         "stack": "React and TypeScript front end, FastAPI and PyTorch back end.",
     },
     {
@@ -61,6 +86,30 @@ PLATFORMS = [
             "Every figure and table produced by code, so a rerun shows any drift.",
             "A live platform for exploring the artifact.",
         ],
+        "question": "If an intrusion detector lets some hostile traffic through for a bounded time, what can "
+                    "still be guaranteed about where the aircraft flies?",
+        "approach": [
+            ("A schema whose unit is the cross-layer pairing",
+             "Each record ties a network event to its effect on the vehicle, so the two layers can be reasoned "
+             "about together."),
+            ("One representation for several public datasets",
+             "One adapter per source brings public UAV security datasets into the schema, and a validator "
+             "checks every record against it."),
+            ("A composed certificate",
+             "A bound on what the detector misses is carried through to a bound on the disturbance the "
+             "navigation model sees, and from there to a certified statement about the mission."),
+            ("Machine-generated evidence",
+             "Figures and tables are regenerated from result files by script; a rerun that changes anything "
+             "is visible as a difference in version control."),
+        ],
+        "check": [
+            "Run the certificate engine's self-check, which asserts its constants against the reported values.",
+            "Regenerate every figure and table from the committed result files and confirm nothing changes.",
+            "Re-run the composition from detector threshold to certified bound.",
+            "For the full corpus, fetch the public dataset release and run the end-to-end script.",
+        ],
+        "audience": "Researchers in UAV and cyber-physical security, certification-minded autonomy teams, and "
+                    "artifact evaluators: the short path runs on a laptop in minutes with no data download.",
         "stack": "Python, with C++ for replaying a third-party detector.",
     },
     {
@@ -81,6 +130,31 @@ PLATFORMS = [
             "An attack harness that reports usefulness, attack success and denial together.",
             "A research programme of twelve modules, each with an honest status label.",
         ],
+        "question": "When a language-model agent can be manipulated through what it reads, what can be "
+                    "guaranteed about what it does, without trusting the model?",
+        "approach": [
+            ("The agent as a controlled system",
+             "Agent and environment are treated as a system with a state, an action and a disturbance. Safety "
+             "is a set of states the system must not leave."),
+            ("A filter on actions, not on text",
+             "An action is admitted only if the state that follows stays in the safe set and a backup action "
+             "remains available. The guarantee does not depend on the model resisting persuasion."),
+            ("Policies as code",
+             "Rules are written in a small policy language and compiled into the filter. Unknown tools and "
+             "unknown policy sections are refused."),
+            ("Four numbers together",
+             "Usefulness without attack, usefulness under attack, attack success and wrongful denial are "
+             "reported side by side with exact statistical bounds, so safety cannot be bought silently with "
+             "uselessness."),
+        ],
+        "check": [
+            "Install the package and run the test suite.",
+            "Run the two small demonstration campaigns; they are labelled as toy results.",
+            "Read the module list: each of the twelve modules is marked implemented, partial or planned, and a "
+            "test fails if a listed module points at nothing.",
+        ],
+        "audience": "Agent developers who need a guardrail with a stated guarantee, safety researchers, and "
+                    "funders assessing a programme whose status labels can be checked against the code.",
         "stack": "Python, with no dependencies in the core.",
     },
 ]

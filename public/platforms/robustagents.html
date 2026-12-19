@@ -15,6 +15,7 @@
     <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
     <nav>
       <a href="../index.html#platforms">Platforms</a>
+      <a href="../index.html#reviewers">For reviewers</a>
       <a href="../index.html#principles">How we work</a>
       <a href="../index.html#open-source">Open source</a>
       <a class="nav-gh" href="../index.html#contact">Contact</a>
@@ -28,14 +29,19 @@
       <h1>RobustAgents<b>.ai</b></h1>
       <p class="lead">Predictive safety filters for language-model agents.</p>
       <div class="links">
-        <a class="btn btn-primary" href="https://robustagents.ai">Open RobustAgents.ai</a>
-        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustagents.ai">Source on GitHub</a>
+        <a class="btn btn-primary" href="https://robustagents.ai" target="_blank" rel="noopener">Open RobustAgents.ai ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">Source on GitHub ↗</a>
       </div>
     </div>
   </div>
   <section><div class="wrap narrow">
+    <h2>The research question</h2><p class="question">When a language-model agent can be manipulated through what it reads, what can be guaranteed about what it does, without trusting the model?</p>
     <h2>What it is</h2><p>Language-model agents now act: they call tools, move data and change systems. RobustAgents.ai places a filter between the agent and its tools. Before each action the filter checks that the state that follows is still safe and that a backup remains. If not, it narrows the action, asks a person, or refuses.</p>
-    <h2>What it offers</h2><ul class="feat"><li>Four verdicts, each with a reason: admit, modify, escalate, deny.</li><li>A dependency-free core library that can be read in an afternoon.</li><li>A small policy language compiled into the filter&#x27;s rules; unknown input is refused.</li><li>An attack harness that reports usefulness, attack success and denial together.</li><li>A research programme of twelve modules, each with an honest status label.</li></ul>
+    <h2>Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>The agent as a controlled system</h3><p>Agent and environment are treated as a system with a state, an action and a disturbance. Safety is a set of states the system must not leave.</p></div><div class="card"><h3><span class="dot"></span>A filter on actions, not on text</h3><p>An action is admitted only if the state that follows stays in the safe set and a backup action remains available. The guarantee does not depend on the model resisting persuasion.</p></div><div class="card"><h3><span class="dot"></span>Policies as code</h3><p>Rules are written in a small policy language and compiled into the filter. Unknown tools and unknown policy sections are refused.</p></div><div class="card"><h3><span class="dot"></span>Four numbers together</h3><p>Usefulness without attack, usefulness under attack, attack success and wrongful denial are reported side by side with exact statistical bounds, so safety cannot be bought silently with uselessness.</p></div></div>
+    <h2>What the platform offers</h2><ul class="feat"><li>Four verdicts, each with a reason: admit, modify, escalate, deny.</li><li>A dependency-free core library that can be read in an afternoon.</li><li>A small policy language compiled into the filter&#x27;s rules; unknown input is refused.</li><li>An attack harness that reports usefulness, attack success and denial together.</li><li>A research programme of twelve modules, each with an honest status label.</li></ul>
+    <h2>How to check it yourself</h2><ol class="feat"><li>Install the package and run the test suite.</li><li>Run the two small demonstration campaigns; they are labelled as toy results.</li><li>Read the module list: each of the twelve modules is marked implemented, partial or planned, and a test fails if a listed module points at nothing.</li></ol>
+    <p>Exact commands are in the <a href="https://github.com/rogerpanel/robustagents.ai#readme" target="_blank" rel="noopener">repository README ↗</a>.</p>
+    <h2>Who it is for</h2><p>Agent developers who need a guardrail with a stated guarantee, safety researchers, and funders assessing a programme whose status labels can be checked against the code.</p>
     <h2>Built with</h2><p>Python, with no dependencies in the core. Licence: Apache-2.0.</p>
     <div class="note">This page describes what the public repository contains. Results are reported in the
       repository and in published papers, with the code that produces them.</div>
@@ -46,7 +52,7 @@
 <footer>
   <div class="wrap row">
     <div>Robustemix Lab · Build · Secure · Innovate</div>
-    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel">GitHub</a></div>
+    <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
 </body>
