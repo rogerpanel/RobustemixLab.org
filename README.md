@@ -13,17 +13,18 @@ python build.py --check  # confirm the committed pages are current
 
 Commit both the edit and the regenerated `public/` folder. No dependencies are needed.
 
-## Deploying on Cloudflare Pages
+## Deploying on Cloudflare
 
-1. Cloudflare dashboard → **Compute** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Authorise GitHub and pick this repository.
-3. Build settings: framework preset **None**, build command **empty**, build output directory **`public`**.
-   Choose the production branch that holds the site.
-4. **Save and Deploy**. The site appears at a `*.pages.dev` address.
-5. In the Pages project → **Custom domains** → add `robustemixlab.org` and `www.robustemixlab.org`.
-   Cloudflare creates the DNS records itself because the domain is registered there.
+`wrangler.jsonc` tells Cloudflare to serve the `public/` folder, so the dashboard needs no output directory.
 
-Every push to the production branch republishes the site.
+1. Cloudflare dashboard → **Compute** → **Workers & Pages** → **Create** → connect this GitHub repository.
+2. Project name **`robustemixlab-org`** (it must match the name in `wrangler.jsonc`). Leave the build command
+   empty and the deploy command as `npx wrangler deploy`. Pick the branch that holds the site.
+3. **Deploy**. The site appears at a `workers.dev` address.
+4. In the project → **Settings** → **Domains & Routes** → add the custom domains `robustemixlab.org` and
+   `www.robustemixlab.org`.
+
+Every push to that branch republishes the site.
 
 ## Contact address
 

@@ -1,0 +1,9 @@
+// Cloudflare serves the static files in public/ as they are. There is no build step.
+{
+  "name": "robustemixlab-org",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
