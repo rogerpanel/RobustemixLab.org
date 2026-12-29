@@ -18,9 +18,10 @@
     <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="index.html#platforms">Platforms</a>
+      <a href="index.html#evidence">Latest result</a>
+      <a href="index.html#record">Track record</a>
       <a href="index.html#reviewers">For reviewers</a>
       <a href="index.html#principles">How we work</a>
-      <a href="index.html#open-source">Open source</a>
       <a class="nav-gh" href="index.html#contact">Contact</a>
     </nav>
   </div>
@@ -34,11 +35,14 @@
         We build open platforms for networks, uncrewed aircraft and AI agents, and we publish the code
         behind every result.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#platforms">Our platforms</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-primary" href="https://robustagents.ai/demo.html" target="_blank" rel="noopener">Attack our defence ↗</a>
+        <a class="btn btn-ghost" href="#platforms">Our platforms</a>
       </div>
     </div>
   </div>
+
+  <section id="readers"><div class="wrap"><h2>Start where it matters to you</h2>
+    <div class="grid cols-4"><div class="plat"><h3>Hiring for industry</h3><p>See skills in use: secure design, evaluation and testing, each with a link to the evidence.</p><a class="more" href="https://robustagents.ai/audiences.html#industry" target="_blank" rel="noopener">What the work demonstrates ↗</a></div><div class="plat"><h3>Hiring a postdoc or faculty</h3><p>Read the questions, the method, what is tested, and which problems are still open.</p><a class="more" href="https://robustagents.ai/audiences.html#postdoc" target="_blank" rel="noopener">The research agenda ↗</a></div><div class="plat"><h3>Running systems</h3><p>Attack a working defence in your browser, then run the same code on your own machine.</p><a class="more" href="https://robustagents.ai/demo.html" target="_blank" rel="noopener">Try the live demo ↗</a></div><div class="plat"><h3>Reviewing or funding</h3><p>One table: the question behind each platform and the quickest way to check it.</p><a class="more" href="#reviewers">The checklist ↓</a></div></div></div></section>
 
   <section id="platforms" class="alt">
     <div class="wrap">
@@ -49,13 +53,32 @@
     </div>
   </section>
 
+  <section id="evidence"><div class="wrap split">
+    <div>
+      <h2>Latest: an AI agent is fooled, and the company keeps running</h2>
+      <p>An agent that answers security alerts can cut machines off the network. Attackers write some of what it
+        reads. Here planted records persuaded it to shut down the company’s own core systems.</p>
+      <p>The same calls went to two copies of a simulated company. The filter judges where each call leads, so
+        fooling the agent was not enough.</p>
+      <p>It does not fix the agent’s judgement: one persuaded to ignore a real attack still ignores it. The results
+        page shows that too.</p>
+      <div class="links"><a class="btn btn-primary" href="https://robustagents.ai/demo.html" target="_blank" rel="noopener">Try it yourself ↗</a>
+        <a class="btn btn-ghost" href="https://robustagents.ai/results.html" target="_blank" rel="noopener">All results ↗</a></div>
+    </div>
+    <img class="shot" src="assets/agents-replay.png" width="964" height="1264" loading="lazy"
+      alt="Replay of one recorded attack. Without the filter, nine healthy core systems are cut off. With it, none are.">
+  </div></section>
+
+  <section id="record" class="alt"><div class="wrap narrow"><h2>Track record</h2>
+    <ul class="record"><li><span class="when">December 2026</span><div><h3>An AI-agent defence tested on commercial models</h3><p>RobustAgents.ai moves its first module from an idea to recorded evidence, with a live demo and a package anyone can rerun.</p><a class="more" href="https://robustagents.ai/results.html" target="_blank" rel="noopener">See the results ↗</a></div></li><li><span class="when">December 2026</span><div><h3>RobustAgents.ai opens</h3><p>An open core and a programme of twelve research modules, each labelled by what the code can back up.</p><a class="more" href="https://robustagents.ai/progress.html" target="_blank" rel="noopener">Track its progress ↗</a></div></li><li><span class="when">2026</span><div><h3>RobustUAVs.ai</h3><p>A benchmark and certificate engine that connect network attacks to flight safety.</p><a class="more" href="https://robustuavs.ai" target="_blank" rel="noopener">Open the platform ↗</a></div></li><li><span class="when">March 2026</span><div><h3>RobustIDPS.ai archived with a DOI</h3><p>Version 1.0 of the intrusion detection platform is deposited on Zenodo and can be cited.</p><a class="more" href="https://doi.org/10.5281/zenodo.19129511" target="_blank" rel="noopener">Open the record ↗</a></div></li></ul></div></section>
+
   <section id="reviewers" class="center">
     <div class="wrap">
       <h2>For reviewers and funders</h2>
       <p class="sub">Each platform is built to be checked. The table gives the research question, the quickest
         thing to verify yourself, and where to go. Every link opens in a new tab.</p>
       <table class="repos guide"><thead><tr><th>Platform</th><th>Research question</th><th>Quickest check</th>
-        <th>Go to</th></tr></thead><tbody><tr><td><a href="platforms/robustidps.html" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td>Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</td><td>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</td><td><a href="https://robustidps.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustuavs.html" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td>If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</td><td>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</td><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustagents.html" target="_blank" rel="noopener">RobustAgents.ai</a></td><td>When a language-model agent can be manipulated through what it reads, what can be guaranteed about what it does, without trusting the model?</td><td>Install the package and run the test suite.</td><td><a href="https://robustagents.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">Code ↗</a></td></tr></tbody></table>
+        <th>Go to</th></tr></thead><tbody><tr><td><a href="platforms/robustidps.html" target="_blank" rel="noopener">RobustIDPS.ai</a></td><td>Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</td><td>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</td><td><a href="https://robustidps.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustidps.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustuavs.html" target="_blank" rel="noopener">RobustUAVs.ai</a></td><td>If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</td><td>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</td><td><a href="https://robustuavs.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustuavs.ai" target="_blank" rel="noopener">Code ↗</a></td></tr><tr><td><a href="platforms/robustagents.html" target="_blank" rel="noopener">RobustAgents.ai</a></td><td>When a language-model agent can be manipulated through what it reads, what can be guaranteed about what it does, without trusting the model?</td><td>Open the live demo and try to make the filter break a safety rule.</td><td><a href="https://robustagents.ai" target="_blank" rel="noopener">Platform ↗</a><br><a href="https://github.com/rogerpanel/robustagents.ai" target="_blank" rel="noopener">Code ↗</a></td></tr></tbody></table>
     </div>
   </section>
 
