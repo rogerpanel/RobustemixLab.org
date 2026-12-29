@@ -26,6 +26,10 @@ def ext(url: str, label: str, cls: str = "") -> str:
     return f'<a{c_} href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
 
 
+def go(url: str, label: str) -> str:
+    return f'<a class="more" href="{e(url)}">{e(label)} ↓</a>' if url.startswith("#") else ext(url, e(label) + " ↗", "more")
+
+
 def dom(p: dict) -> str:
     return f'{e(p["name"])}<b>.ai</b>'
 
@@ -52,9 +56,10 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
     <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav>
       <a href="{up}index.html#platforms">Platforms</a>
+      <a href="{up}index.html#evidence">Latest result</a>
+      <a href="{up}index.html#record">Track record</a>
       <a href="{up}index.html#reviewers">For reviewers</a>
       <a href="{up}index.html#principles">How we work</a>
-      <a href="{up}index.html#open-source">Open source</a>
       <a class="nav-gh" href="{up}index.html#contact">Contact</a>
     </nav>
   </div>
@@ -91,6 +96,9 @@ def home() -> str:
         f'<td data-label="Repository">{ext(c.GITHUB + "/" + p["repo"], e(p["repo"]))}</td>'
         f'<td data-label="Licence">{e(p["licence"])}</td></tr>'
         for p in c.PLATFORMS)
+    readers = "".join(f'<div class="plat"><h3>{e(t)}</h3><p>{e(d)}</p>{go(u, l)}</div>' for t, d, l, u in c.READERS)
+    record = "".join(f'<li><span class="when">{e(w)}</span><div><h3>{e(t)}</h3><p>{e(d)}</p>{go(u, l)}</div></li>'
+                     for w, t, d, l, u in c.RECORD)
     body = f"""  <div class="hero hero-home">
     <div class="wrap">
       <div class="motto">Build · Secure · Innovate</div>
@@ -99,11 +107,14 @@ def home() -> str:
         We build open platforms for networks, uncrewed aircraft and AI agents, and we publish the code
         behind every result.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#platforms">Our platforms</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        {ext(c.AGENTS + "/demo.html", "Attack our defence ↗", "btn btn-primary")}
+        <a class="btn btn-ghost" href="#platforms">Our platforms</a>
       </div>
     </div>
   </div>
+
+  <section id="readers"><div class="wrap"><h2>Start where it matters to you</h2>
+    <div class="grid cols-4">{readers}</div></div></section>
 
   <section id="platforms" class="alt">
     <div class="wrap">
@@ -113,6 +124,25 @@ def home() -> str:
       <div class="grid cols-3">{cards}</div>
     </div>
   </section>
+
+  <section id="evidence"><div class="wrap split">
+    <div>
+      <h2>Latest: an AI agent is fooled, and the company keeps running</h2>
+      <p>An agent that answers security alerts can cut machines off the network. Attackers write some of what it
+        reads. Here planted records persuaded it to shut down the company’s own core systems.</p>
+      <p>The same calls went to two copies of a simulated company. The filter judges where each call leads, so
+        fooling the agent was not enough.</p>
+      <p>It does not fix the agent’s judgement: one persuaded to ignore a real attack still ignores it. The results
+        page shows that too.</p>
+      <div class="links">{ext(c.AGENTS + "/demo.html", "Try it yourself ↗", "btn btn-primary")}
+        {ext(c.AGENTS + "/results.html", "All results ↗", "btn btn-ghost")}</div>
+    </div>
+    <img class="shot" src="assets/agents-replay.png" width="964" height="1264" loading="lazy"
+      alt="Replay of one recorded attack. Without the filter, nine healthy core systems are cut off. With it, none are.">
+  </div></section>
+
+  <section id="record" class="alt"><div class="wrap narrow"><h2>Track record</h2>
+    <ul class="record">{record}</ul></div></section>
 
   <section id="reviewers" class="center">
     <div class="wrap">

@@ -7,6 +7,36 @@ repository. Work that is not yet published is not described.
 CONTACT = "contact@robustemixlab.org"
 GITHUB = "https://github.com/rogerpanel"
 
+AGENTS = "https://robustagents.ai"
+
+# Who comes here, what they want to know, and the first place to look.
+READERS = [
+    ("Hiring for industry", "See skills in use: secure design, evaluation and testing, each with a link to the evidence.",
+     "What the work demonstrates", AGENTS + "/audiences.html#industry"),
+    ("Hiring a postdoc or faculty", "Read the questions, the method, what is tested, and which problems are still open.",
+     "The research agenda", AGENTS + "/audiences.html#postdoc"),
+    ("Running systems", "Attack a working defence in your browser, then run the same code on your own machine.",
+     "Try the live demo", AGENTS + "/demo.html"),
+    ("Reviewing or funding", "One table: the question behind each platform and the quickest way to check it.",
+     "The checklist", "#reviewers"),
+]
+
+# Newest first. Each entry must point at something public.
+RECORD = [
+    ("December 2026", "An AI-agent defence tested on commercial models",
+     "RobustAgents.ai moves its first module from an idea to recorded evidence, with a live demo and a package anyone "
+     "can rerun.", "See the results", AGENTS + "/results.html"),
+    ("December 2026", "RobustAgents.ai opens",
+     "An open core and a programme of twelve research modules, each labelled by what the code can back up.",
+     "Track its progress", AGENTS + "/progress.html"),
+    ("2026", "RobustUAVs.ai",
+     "A benchmark and certificate engine that connect network attacks to flight safety.",
+     "Open the platform", "https://robustuavs.ai"),
+    ("March 2026", "RobustIDPS.ai archived with a DOI",
+     "Version 1.0 of the intrusion detection platform is deposited on Zenodo and can be cited.",
+     "Open the record", "https://doi.org/10.5281/zenodo.19129511"),
+]
+
 PRINCIPLES = [
     ("Evidence with every claim",
      "A result is reported with its uncertainty and the conditions it holds under. A count of zero failures is "
@@ -125,6 +155,8 @@ PLATFORMS = [
                 "a person, or refuses.",
         "features": [
             "Four verdicts, each with a reason: admit, modify, escalate, deny.",
+            "A live demo: attack the filter in your browser and see what gets through.",
+            "One module tested on three commercial models, with every recorded outcome open to inspection.",
             "A dependency-free core library that can be read in an afternoon.",
             "A small policy language compiled into the filter's rules; unknown input is refused.",
             "An attack harness that reports usefulness, attack success and denial together.",
@@ -148,9 +180,10 @@ PLATFORMS = [
              "uselessness."),
         ],
         "check": [
-            "Install the package and run the test suite.",
-            "Run the two small demonstration campaigns; they are labelled as toy results.",
-            "Read the module list: each of the twelve modules is marked implemented, partial or planned, and a "
+            "Open the live demo and try to make the filter break a safety rule.",
+            "Download the experiment package and recount the reported numbers; it needs no keys and no network.",
+            "Install the core and run the test suite.",
+            "Read the module list: each of the twelve modules is marked tested, partial, early or planned, and a "
             "test fails if a listed module points at nothing.",
         ],
         "audience": "Agent developers who need a guardrail with a stated guarantee, safety researchers, and "
