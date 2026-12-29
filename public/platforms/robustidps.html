@@ -6,27 +6,30 @@
 <title>RobustIDPS.ai · Robustemix Lab</title>
 <meta name="description" content="A research platform for network intrusion detection built to stay reliable under adversarial pressure, with the uncertainty of each decision made visible.">
 <meta name="theme-color" content="#12284c">
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=14a1ab6614">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=a0f185d5a1">
+<link rel="stylesheet" href="../assets/site.css?v=4111eac02c">
 </head>
 <body>
+<a class="skip" href="#top">Skip to the content</a>
+<input type="checkbox" id="menu" class="menu-toggle" aria-label="Open the menu">
+<label for="menu" class="shade" aria-hidden="true"></label>
+<aside class="side">
+  <a class="brand" href="../index.html" aria-label="Robustemix Lab home"><img src="../assets/emblem.png?v=9f02527672" alt="">
+    <span class="brand-text"><span class="brand-name">Robustemix <b>Lab</b></span>
+    <span class="brand-tag">Build · Secure · Innovate</span></span></a>
+  <nav aria-label="All pages"><h2>The lab</h2><a href="../index.html"><span>Home</span></a><div class="side-sub"><a href="../index.html#latest">Latest result</a><a href="../index.html#record">Track record</a><a href="../index.html#reviewers">For reviewers</a><a href="../index.html#principles">How we work</a><a href="../index.html#open-source">Open source</a><a href="../index.html#contact">Contact</a></div><h2>Platforms</h2><a href="../platforms/robustidps.html" aria-current="page"><span>RobustIDPS.ai</span><small>Networks</small></a><div class="side-sub"><a href="#question">Research question</a><a href="#approach">Scientific approach</a><a href="#offers">What it offers</a><a href="#check">Check it yourself</a></div><a href="../platforms/robustuavs.html"><span>RobustUAVs.ai</span><small>Uncrewed aircraft</small></a><a href="../platforms/robustagents.html"><span>RobustAgents.ai</span><small>AI agents</small></a><h2>See it working</h2><a href="https://robustagents.ai/demo.html" target="_blank" rel="noopener"><span>Live demo</span><small>↗</small></a><a href="https://robustagents.ai/results.html" target="_blank" rel="noopener"><span>Results</span><small>↗</small></a><a href="https://robustagents.ai/progress.html" target="_blank" rel="noopener"><span>Progress</span><small>↗</small></a></nav>
+  <div class="side-foot"><a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
+</aside>
+<div class="page">
 <header>
-  <div class="wrap bar">
-    <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
-    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
-    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav>
-      <a href="../index.html#platforms">Platforms</a>
-      <a href="../index.html#evidence">Latest result</a>
-      <a href="../index.html#record">Track record</a>
-      <a href="../index.html#reviewers">For reviewers</a>
-      <a href="../index.html#principles">How we work</a>
-      <a class="nav-gh" href="../index.html#contact">Contact</a>
-    </nav>
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png?v=b0c2386c24" alt="Robustemix Lab"></a>
+    <nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../platforms/robustidps.html" class=on>RobustIDPS.ai</a><a href="../platforms/robustuavs.html">RobustUAVs.ai</a><a href="../platforms/robustagents.html">RobustAgents.ai</a><a href="../index.html#record">Track record</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
   <div class="hero hero-mod">
     <div class="wrap">
       <div class="eyebrow">Networks</div>
@@ -39,11 +42,11 @@
     </div>
   </div>
   <section><div class="wrap narrow">
-    <h2>The research question</h2><p class="question">Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</p>
+    <h2 id="question">The research question</h2><p class="question">Can a network intrusion detector stay accurate when the attacker shapes the traffic to evade it, and can it tell the analyst when its own answer should not be trusted?</p>
     <h2>What it is</h2><p>RobustIDPS.ai is a research-grade web application for adversarially robust network intrusion detection and prevention. It brings several detection methods together in one system and lets an analyst see how sure the system is about each decision, not only what it decided.</p>
-    <h2>Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>Several detection principles in one system</h3><p>Continuous-time models of traffic dynamics, temporal graph models of who talks to whom, federated training across sites, and privacy-preserving alignment between environments run side by side behind one interface.</p></div><div class="card"><h3><span class="dot"></span>Uncertainty with every decision</h3><p>Each classification carries an uncertainty estimate obtained by repeated stochastic inference, so a confident answer and a guess are distinguishable.</p></div><div class="card"><h3><span class="dot"></span>Ablation as a first-class tool</h3><p>Any method can be switched off and the loss measured, so a claimed contribution can be tested rather than taken on trust.</p></div><div class="card"><h3><span class="dot"></span>Evaluation across settings</h3><p>The platform reads public benchmark formats from IoT, enterprise, cloud, container and industrial-edge networks, and raw packet captures, mapped to one feature and label space.</p></div></div>
-    <h2>What the platform offers</h2><ul class="feat"><li>A dashboard for monitoring and threat overview in the style of a security operations centre.</li><li>Upload and analyse network captures and flow records, with an uncertainty estimate for each result.</li><li>Live traffic streaming, classified flow by flow.</li><li>An ablation studio: switch any detection method off and measure what the system loses.</li><li>Benchmarks across several public intrusion datasets and adversarial attack types.</li><li>Several trained models side by side, from an ensemble to graph and sequence models.</li></ul>
-    <h2>How to check it yourself</h2><ol class="feat"><li>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</li><li>Use the ablation studio to switch a method off and observe the change.</li><li>Read the benchmark pages for results across datasets and adversarial attack types.</li><li>Clone the repository and run it locally; the README gives a Docker and a non-Docker path.</li></ol>
+    <h2 id="approach">Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>Several detection principles in one system</h3><p>Continuous-time models of traffic dynamics, temporal graph models of who talks to whom, federated training across sites, and privacy-preserving alignment between environments run side by side behind one interface.</p></div><div class="card"><h3><span class="dot"></span>Uncertainty with every decision</h3><p>Each classification carries an uncertainty estimate obtained by repeated stochastic inference, so a confident answer and a guess are distinguishable.</p></div><div class="card"><h3><span class="dot"></span>Ablation as a first-class tool</h3><p>Any method can be switched off and the loss measured, so a claimed contribution can be tested rather than taken on trust.</p></div><div class="card"><h3><span class="dot"></span>Evaluation across settings</h3><p>The platform reads public benchmark formats from IoT, enterprise, cloud, container and industrial-edge networks, and raw packet captures, mapped to one feature and label space.</p></div></div>
+    <h2 id="offers">What the platform offers</h2><ul class="feat"><li>A dashboard for monitoring and threat overview in the style of a security operations centre.</li><li>Upload and analyse network captures and flow records, with an uncertainty estimate for each result.</li><li>Live traffic streaming, classified flow by flow.</li><li>An ablation studio: switch any detection method off and measure what the system loses.</li><li>Benchmarks across several public intrusion datasets and adversarial attack types.</li><li>Several trained models side by side, from an ensemble to graph and sequence models.</li></ul>
+    <h2 id="check">How to check it yourself</h2><ol class="feat"><li>Open the live platform and analyse one of the supported public dataset samples or a packet capture.</li><li>Use the ablation studio to switch a method off and observe the change.</li><li>Read the benchmark pages for results across datasets and adversarial attack types.</li><li>Clone the repository and run it locally; the README gives a Docker and a non-Docker path.</li></ol>
     <p>Exact commands are in the <a href="https://github.com/rogerpanel/robustidps.ai#readme" target="_blank" rel="noopener">repository README ↗</a>.</p>
     <h2>Who it is for</h2><p>Network security researchers, security operations teams evaluating learned detectors, and reviewers who want to probe a detector instead of reading about it.</p>
     <h2>Built with</h2><p>React and TypeScript front end, FastAPI and PyTorch back end. Licence: MIT.</p>
@@ -59,6 +62,7 @@
     <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
-<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
+</div>
+<script>(function(){var m=document.getElementById("menu");document.querySelectorAll(".side a").forEach(function(a){a.addEventListener("click",function(){m.checked=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")m.checked=false})})()</script>
 </body>
 </html>

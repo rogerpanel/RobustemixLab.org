@@ -7,6 +7,7 @@ No dependencies. Cloudflare Pages serves ``public/`` as it is, with no build ste
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import sys
 from pathlib import Path
@@ -34,8 +35,41 @@ def dom(p: dict) -> str:
     return f'{e(p["name"])}<b>.ai</b>'
 
 
-def page(title: str, description: str, body: str, depth: int = 0) -> str:
-    up = "../" * depth
+def asset(name: str, up: str) -> str:
+    """Address of an asset with a short content hash, so a browser never pairs a new page with an old file."""
+    return f"{up}assets/{name}?v={hashlib.sha256((OUT / 'assets' / name).read_bytes()).hexdigest()[:10]}"
+
+
+HOME = [("latest", "Latest result"), ("record", "Track record"), ("reviewers", "For reviewers"),
+        ("principles", "How we work"), ("open-source", "Open source"), ("contact", "Contact")]
+SECTIONS = [("question", "Research question"), ("approach", "Scientific approach"), ("offers", "What it offers"),
+            ("check", "Check it yourself")]
+SEE = [("/demo.html", "Live demo"), ("/results.html", "Results"), ("/progress.html", "Progress")]
+
+
+def sidebar(here: str, up: str) -> str:
+    def now(target: str) -> str:
+        return ' aria-current="page"' if target == here else ""
+    out = f'<h2>The lab</h2><a href="{up}index.html"{now("index.html")}><span>Home</span></a><div class="side-sub">'
+    out += "".join(f'<a href="{"" if here == "index.html" else up + "index.html"}#{i}">{e(t)}</a>' for i, t in HOME) + "</div>"
+    out += "<h2>Platforms</h2>"
+    for p in c.PLATFORMS:
+        target = f'platforms/{p["slug"]}.html'
+        out += f'<a href="{up}{target}"{now(target)}><span>{e(p["name"])}.ai</span><small>{e(p["field"])}</small></a>'
+        if target == here:
+            out += '<div class="side-sub">' + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in SECTIONS) + "</div>"
+    out += "<h2>See it working</h2>" + "".join(ext(c.AGENTS + u, f"<span>{e(t)}</span><small>↗</small>") for u, t in SEE)
+    return out
+
+
+def tabs(here: str, up: str) -> str:
+    items = [("index.html", "Home")] + [(f'platforms/{p["slug"]}.html', p["name"] + ".ai") for p in c.PLATFORMS]
+    items += [("index.html#record", "Track record"), ("index.html#contact", "Contact")]
+    return "".join(f'<a href="{up}{t}"{" class=on" if t == here else ""}>{e(label)}</a>' for t, label in items)
+
+
+def page(title: str, description: str, body: str, here: str = "", up: str | None = None) -> str:
+    up = "../" * here.count("/") if up is None else up
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,27 +78,30 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="theme-color" content="#12284c">
-<link rel="icon" type="image/png" href="{up}assets/favicon.png">
-<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="icon" type="image/png" href="{asset("favicon.png", up)}">
+<link rel="apple-touch-icon" href="{asset("apple-touch-icon.png", up)}">
+<link rel="stylesheet" href="{asset("site.css", up)}">
 </head>
 <body>
+<a class="skip" href="#top">Skip to the content</a>
+<input type="checkbox" id="menu" class="menu-toggle" aria-label="Open the menu">
+<label for="menu" class="shade" aria-hidden="true"></label>
+<aside class="side">
+  <a class="brand" href="{up}index.html" aria-label="Robustemix Lab home"><img src="{asset("emblem.png", up)}" alt="">
+    <span class="brand-text"><span class="brand-name">Robustemix <b>Lab</b></span>
+    <span class="brand-tag">Build · Secure · Innovate</span></span></a>
+  <nav aria-label="All pages">{sidebar(here, up)}</nav>
+  <div class="side-foot">{ext(c.GITHUB, "GitHub ↗")}</div>
+</aside>
+<div class="page">
 <header>
-  <div class="wrap bar">
-    <a href="{up}index.html" aria-label="Robustemix Lab home"><img class="lab" src="{up}assets/logo.png" alt="Robustemix Lab"></a>
-    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
-    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav>
-      <a href="{up}index.html#platforms">Platforms</a>
-      <a href="{up}index.html#evidence">Latest result</a>
-      <a href="{up}index.html#record">Track record</a>
-      <a href="{up}index.html#reviewers">For reviewers</a>
-      <a href="{up}index.html#principles">How we work</a>
-      <a class="nav-gh" href="{up}index.html#contact">Contact</a>
-    </nav>
+  <div class="bar">
+    <a class="brand" href="{up}index.html" aria-label="Robustemix Lab home"><img class="lab" src="{asset("logo.png", up)}" alt="Robustemix Lab"></a>
+    <nav class="tabs" aria-label="Main">{tabs(here, up)}</nav>
+    <span class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
 {body}
 </main>
 <footer>
@@ -73,7 +110,8 @@ def page(title: str, description: str, body: str, depth: int = 0) -> str:
     <div><a href="mailto:{e(c.CONTACT)}">{e(c.CONTACT)}</a> · {ext(c.GITHUB, "GitHub ↗")}</div>
   </div>
 </footer>
-<script>document.querySelectorAll("nav a").forEach(function(a){{a.addEventListener("click",function(){{document.getElementById("menu").checked=false}})}})</script>
+</div>
+<script>(function(){{var m=document.getElementById("menu");document.querySelectorAll(".side a").forEach(function(a){{a.addEventListener("click",function(){{m.checked=false}})}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")m.checked=false}})}})()</script>
 </body>
 </html>
 """
@@ -125,9 +163,9 @@ def home() -> str:
     </div>
   </section>
 
-  <section id="evidence"><div class="wrap split">
-    <div>
-      <h2>Latest: an AI agent is fooled, and the company keeps running</h2>
+  <section id="latest"><div class="wrap">
+    <h2>Latest: an AI agent is fooled, and the company keeps running</h2>
+    <div class="split"><div>
       <p>An agent that answers security alerts can cut machines off the network. Attackers write some of what it
         reads. Here planted records persuaded it to shut down the company’s own core systems.</p>
       <p>The same calls went to two copies of a simulated company. The filter judges where each call leads, so
@@ -137,9 +175,9 @@ def home() -> str:
       <div class="links">{ext(c.AGENTS + "/demo.html", "Try it yourself ↗", "btn btn-primary")}
         {ext(c.AGENTS + "/results.html", "All results ↗", "btn btn-ghost")}</div>
     </div>
-    <img class="shot" src="assets/agents-replay.png" width="964" height="1264" loading="lazy"
+    <img class="shot" src="{asset("agents-replay.png", "")}" width="964" height="1264" loading="lazy"
       alt="Replay of one recorded attack. Without the filter, nine healthy core systems are cut off. With it, none are.">
-  </div></section>
+  </div></div></section>
 
   <section id="record" class="alt"><div class="wrap narrow"><h2>Track record</h2>
     <ul class="record">{record}</ul></div></section>
@@ -181,7 +219,7 @@ def home() -> str:
   </section>"""
     return page("Robustemix Lab: AI systems that stay safe under attack",
                 "Robustemix Lab builds open research platforms for the security and safety of intelligent systems: "
-                "RobustIDPS.ai, RobustUAVs.ai and RobustAgents.ai.", body)
+                "RobustIDPS.ai, RobustUAVs.ai and RobustAgents.ai.", body, "index.html")
 
 
 def platform(p: dict) -> str:
@@ -203,11 +241,11 @@ def platform(p: dict) -> str:
     </div>
   </div>
   <section><div class="wrap narrow">
-    <h2>The research question</h2><p class="question">{e(p["question"])}</p>
+    <h2 id="question">The research question</h2><p class="question">{e(p["question"])}</p>
     <h2>What it is</h2><p>{e(p["what"])}</p>
-    <h2>Scientific approach</h2><div class="grid cols-2">{approach}</div>
-    <h2>What the platform offers</h2><ul class="feat">{feats}</ul>
-    <h2>How to check it yourself</h2><ol class="feat">{check}</ol>
+    <h2 id="approach">Scientific approach</h2><div class="grid cols-2">{approach}</div>
+    <h2 id="offers">What the platform offers</h2><ul class="feat">{feats}</ul>
+    <h2 id="check">How to check it yourself</h2><ol class="feat">{check}</ol>
     <p>Exact commands are in the {ext(c.GITHUB + "/" + p["repo"] + "#readme", "repository README ↗")}.</p>
     <h2>Who it is for</h2><p>{e(p["audience"])}</p>
     <h2>Built with</h2><p>{e(p["stack"])} Licence: {e(p["licence"])}.</p>
@@ -216,15 +254,14 @@ def platform(p: dict) -> str:
     <p class="pager"><a href="../index.html#platforms">← All platforms</a>
       <a href="{nxt["slug"]}.html">{e(nxt["name"])}.ai →</a></p>
   </div></section>"""
-    return page(f'{p["name"]}.ai · Robustemix Lab', p["summary"], body, 1)
+    return page(f'{p["name"]}.ai · Robustemix Lab', p["summary"], body, f'platforms/{p["slug"]}.html')
 
 
 def not_found() -> str:
     body = """  <div class="hero hero-home"><div class="wrap"><h1>Page not found.</h1>
     <p class="lead">That address does not exist on this site.</p>
     <div class="cta"><a class="btn btn-primary" href="/">Go to the home page</a></div></div></div>"""
-    return page("Page not found · Robustemix Lab", "Page not found.", body).replace('href="assets/', 'href="/assets/') \
-        .replace('src="assets/', 'src="/assets/').replace('href="index.html', 'href="/index.html')
+    return page("Page not found · Robustemix Lab", "Page not found.", body, up="/")
 
 
 def build() -> dict[str, str]:

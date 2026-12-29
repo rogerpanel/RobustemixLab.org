@@ -6,27 +6,30 @@
 <title>RobustUAVs.ai · Robustemix Lab</title>
 <meta name="description" content="A security benchmark for uncrewed aircraft that connects network intrusion detection to certified mission safety, two questions usually studied apart.">
 <meta name="theme-color" content="#12284c">
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/png" href="../assets/favicon.png?v=14a1ab6614">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=a0f185d5a1">
+<link rel="stylesheet" href="../assets/site.css?v=4111eac02c">
 </head>
 <body>
+<a class="skip" href="#top">Skip to the content</a>
+<input type="checkbox" id="menu" class="menu-toggle" aria-label="Open the menu">
+<label for="menu" class="shade" aria-hidden="true"></label>
+<aside class="side">
+  <a class="brand" href="../index.html" aria-label="Robustemix Lab home"><img src="../assets/emblem.png?v=9f02527672" alt="">
+    <span class="brand-text"><span class="brand-name">Robustemix <b>Lab</b></span>
+    <span class="brand-tag">Build · Secure · Innovate</span></span></a>
+  <nav aria-label="All pages"><h2>The lab</h2><a href="../index.html"><span>Home</span></a><div class="side-sub"><a href="../index.html#latest">Latest result</a><a href="../index.html#record">Track record</a><a href="../index.html#reviewers">For reviewers</a><a href="../index.html#principles">How we work</a><a href="../index.html#open-source">Open source</a><a href="../index.html#contact">Contact</a></div><h2>Platforms</h2><a href="../platforms/robustidps.html"><span>RobustIDPS.ai</span><small>Networks</small></a><a href="../platforms/robustuavs.html" aria-current="page"><span>RobustUAVs.ai</span><small>Uncrewed aircraft</small></a><div class="side-sub"><a href="#question">Research question</a><a href="#approach">Scientific approach</a><a href="#offers">What it offers</a><a href="#check">Check it yourself</a></div><a href="../platforms/robustagents.html"><span>RobustAgents.ai</span><small>AI agents</small></a><h2>See it working</h2><a href="https://robustagents.ai/demo.html" target="_blank" rel="noopener"><span>Live demo</span><small>↗</small></a><a href="https://robustagents.ai/results.html" target="_blank" rel="noopener"><span>Results</span><small>↗</small></a><a href="https://robustagents.ai/progress.html" target="_blank" rel="noopener"><span>Progress</span><small>↗</small></a></nav>
+  <div class="side-foot"><a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
+</aside>
+<div class="page">
 <header>
-  <div class="wrap bar">
-    <a href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png" alt="Robustemix Lab"></a>
-    <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
-    <label for="menu" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav>
-      <a href="../index.html#platforms">Platforms</a>
-      <a href="../index.html#evidence">Latest result</a>
-      <a href="../index.html#record">Track record</a>
-      <a href="../index.html#reviewers">For reviewers</a>
-      <a href="../index.html#principles">How we work</a>
-      <a class="nav-gh" href="../index.html#contact">Contact</a>
-    </nav>
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="Robustemix Lab home"><img class="lab" src="../assets/logo.png?v=b0c2386c24" alt="Robustemix Lab"></a>
+    <nav class="tabs" aria-label="Main"><a href="../index.html">Home</a><a href="../platforms/robustidps.html">RobustIDPS.ai</a><a href="../platforms/robustuavs.html" class=on>RobustUAVs.ai</a><a href="../platforms/robustagents.html">RobustAgents.ai</a><a href="../index.html#record">Track record</a><a href="../index.html#contact">Contact</a></nav>
+    <span class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
   <div class="hero hero-mod">
     <div class="wrap">
       <div class="eyebrow">Uncrewed aircraft</div>
@@ -39,11 +42,11 @@
     </div>
   </div>
   <section><div class="wrap narrow">
-    <h2>The research question</h2><p class="question">If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</p>
+    <h2 id="question">The research question</h2><p class="question">If an intrusion detector lets some hostile traffic through for a bounded time, what can still be guaranteed about where the aircraft flies?</p>
     <h2>What it is</h2><p>Network intrusion detection limits what reaches an aircraft. Certified robustness limits how a navigation model responds to a disturbance. RobustUAVs.ai is the corpus, the data schema and the certificate engine that connect the two, so that a statement about the network can become a statement about the flight.</p>
-    <h2>Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>A schema whose unit is the cross-layer pairing</h3><p>Each record ties a network event to its effect on the vehicle, so the two layers can be reasoned about together.</p></div><div class="card"><h3><span class="dot"></span>One representation for several public datasets</h3><p>One adapter per source brings public UAV security datasets into the schema, and a validator checks every record against it.</p></div><div class="card"><h3><span class="dot"></span>A composed certificate</h3><p>A bound on what the detector misses is carried through to a bound on the disturbance the navigation model sees, and from there to a certified statement about the mission.</p></div><div class="card"><h3><span class="dot"></span>Machine-generated evidence</h3><p>Figures and tables are regenerated from result files by script; a rerun that changes anything is visible as a difference in version control.</p></div></div>
-    <h2>What the platform offers</h2><ul class="feat"><li>A two-layer schema that pairs network events with their effect on the vehicle.</li><li>Adapters that bring several public UAV security datasets into one representation.</li><li>A certificate engine that composes a detector&#x27;s guarantee with a navigation model&#x27;s guarantee.</li><li>A quick reproduction path that runs on a laptop with no data download and no GPU.</li><li>Every figure and table produced by code, so a rerun shows any drift.</li><li>A live platform for exploring the artifact.</li></ul>
-    <h2>How to check it yourself</h2><ol class="feat"><li>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</li><li>Regenerate every figure and table from the committed result files and confirm nothing changes.</li><li>Re-run the composition from detector threshold to certified bound.</li><li>For the full corpus, fetch the public dataset release and run the end-to-end script.</li></ol>
+    <h2 id="approach">Scientific approach</h2><div class="grid cols-2"><div class="card"><h3><span class="dot"></span>A schema whose unit is the cross-layer pairing</h3><p>Each record ties a network event to its effect on the vehicle, so the two layers can be reasoned about together.</p></div><div class="card"><h3><span class="dot"></span>One representation for several public datasets</h3><p>One adapter per source brings public UAV security datasets into the schema, and a validator checks every record against it.</p></div><div class="card"><h3><span class="dot"></span>A composed certificate</h3><p>A bound on what the detector misses is carried through to a bound on the disturbance the navigation model sees, and from there to a certified statement about the mission.</p></div><div class="card"><h3><span class="dot"></span>Machine-generated evidence</h3><p>Figures and tables are regenerated from result files by script; a rerun that changes anything is visible as a difference in version control.</p></div></div>
+    <h2 id="offers">What the platform offers</h2><ul class="feat"><li>A two-layer schema that pairs network events with their effect on the vehicle.</li><li>Adapters that bring several public UAV security datasets into one representation.</li><li>A certificate engine that composes a detector&#x27;s guarantee with a navigation model&#x27;s guarantee.</li><li>A quick reproduction path that runs on a laptop with no data download and no GPU.</li><li>Every figure and table produced by code, so a rerun shows any drift.</li><li>A live platform for exploring the artifact.</li></ul>
+    <h2 id="check">How to check it yourself</h2><ol class="feat"><li>Run the certificate engine&#x27;s self-check, which asserts its constants against the reported values.</li><li>Regenerate every figure and table from the committed result files and confirm nothing changes.</li><li>Re-run the composition from detector threshold to certified bound.</li><li>For the full corpus, fetch the public dataset release and run the end-to-end script.</li></ol>
     <p>Exact commands are in the <a href="https://github.com/rogerpanel/robustuavs.ai#readme" target="_blank" rel="noopener">repository README ↗</a>.</p>
     <h2>Who it is for</h2><p>Researchers in UAV and cyber-physical security, certification-minded autonomy teams, and artifact evaluators: the short path runs on a laptop in minutes with no data download.</p>
     <h2>Built with</h2><p>Python, with C++ for replaying a third-party detector. Licence: MIT.</p>
@@ -59,6 +62,7 @@
     <div><a href="mailto:contact@robustemixlab.org">contact@robustemixlab.org</a> · <a href="https://github.com/rogerpanel" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
 </footer>
-<script>document.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").checked=false})})</script>
+</div>
+<script>(function(){var m=document.getElementById("menu");document.querySelectorAll(".side a").forEach(function(a){a.addEventListener("click",function(){m.checked=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")m.checked=false})})()</script>
 </body>
 </html>
